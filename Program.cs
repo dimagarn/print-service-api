@@ -12,6 +12,8 @@ builder.Services.AddOpenApi();
 
 builder.Services.AddScoped<IServicesService, ServicesService>();
 
+builder.Services.AddScoped<IUserService, UserService>();
+
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(builder.Configuration["ConnectionStrings:DbConnectionString"]));
 

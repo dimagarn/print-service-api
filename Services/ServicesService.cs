@@ -32,16 +32,17 @@ namespace PrintServiceApi.Services
             await _dbContext.Services.AddAsync(service);
             await _dbContext.SaveChangesAsync();
         }
-        public async Task Delete(int id)
+        public async Task<bool> Delete(int id)
         {
             var service = await _dbContext.Services.FindAsync(id);
             if (service is null)
             {
                 System.Console.WriteLine("Ошибка");
-                return;
+                return false;
             }
             _dbContext.Services.Remove(service);
             await _dbContext.SaveChangesAsync();
+            return true;
         }
     }
 }

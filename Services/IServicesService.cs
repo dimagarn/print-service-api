@@ -7,6 +7,6 @@ namespace PrintServiceApi.Services
         public Task<List<Service>> GetAll();
         public Task<Service?> GetById(int id);
         public Task Create(string name, decimal price); 
-        public Task Delete(int id);
+        public Task<bool> Delete(int id);
     }
 }

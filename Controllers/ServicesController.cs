@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using PrintServiceApi.DTOs;
 using PrintServiceApi.Services;
 
 namespace PrintServiceApi.Controllers
@@ -21,10 +22,24 @@ namespace PrintServiceApi.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> Create(string name, decimal price)
+        public async Task<IActionResult> Create(CreateServiceDto createServiceDto)
         {
-            await _servicesService.Create(name, price);
+            await _servicesService.Create(createServiceDto.Name, createServiceDto.Price);
             return Ok();
+        }
+
+        [HttpGet("{id}")]
+        public async Task<IActionResult> GetById(int id)
+        {
+            var service = await _servicesService.GetById(id);
+            if (service is null) return NotFound();
+            return Ok(service);
+        }
+
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> DeleteById(int id)
+        {
+            return await _servicesService.Delete(id) ? Ok() : NotFound();
         }
     }
 }
