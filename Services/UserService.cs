@@ -1,7 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using PrintServiceApi.Models;
 using PrintServiceApi.DTOs;
-using System.Diagnostics.Eventing.Reader;
 
 namespace PrintServiceApi.Services
 {
@@ -39,11 +38,11 @@ namespace PrintServiceApi.Services
             await _dbContext.Users.AddAsync(user);
             await _dbContext.SaveChangesAsync();
         }
-        public async Task<string?> Login(string username, string password)
+        public async Task<string?> Login(LoginUserDto loginUserDto)
         {
-            var user = await _dbContext.Users.FirstOrDefaultAsync(u => u.Username == username);
+            var user = await _dbContext.Users.FirstOrDefaultAsync(u => u.Username == loginUserDto.Username);
             if (user is null) return null;
-            bool success = BCrypt.Net.BCrypt.Verify(password, user.Password);
+            bool success = BCrypt.Net.BCrypt.Verify(loginUserDto.Password, user.Password);
             if (!success)
             {
                 return null;
