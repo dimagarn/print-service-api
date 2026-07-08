@@ -1,4 +1,5 @@
-﻿using PrintServiceApi.Models;
+﻿using PrintServiceApi.DTOs;
+using PrintServiceApi.Models;
 
 namespace PrintServiceApi.Services
 {
@@ -6,7 +7,8 @@ namespace PrintServiceApi.Services
     {
         public Task<List<Service>> GetAll();
         public Task<Service?> GetById(int id);
-        public Task Create(string name, decimal price); 
+        public Task Create(CreateServiceDto createServiceDto); 
         public Task<bool> Delete(int id);
+        public Task<bool> Update(int id, UpdateServiceDto updateServiceDto);
     }
 }

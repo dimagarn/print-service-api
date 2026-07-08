@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using PrintServiceApi.DTOs;
 using PrintServiceApi.Services;
 
@@ -20,10 +21,11 @@ namespace PrintServiceApi.Controllers
             return Ok(await _servicesService.GetAll());
         }
 
+        [Authorize]
         [HttpPost]
         public async Task<IActionResult> Create(CreateServiceDto createServiceDto)
         {
-            await _servicesService.Create(createServiceDto.Name, createServiceDto.Price);
+            await _servicesService.Create(createServiceDto);
             return Ok();
         }
 
@@ -35,10 +37,18 @@ namespace PrintServiceApi.Controllers
             return Ok(service);
         }
 
+        [Authorize]
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteById(int id)
         {
             return await _servicesService.Delete(id) ? Ok() : NotFound();
+        }
+
+        [Authorize]
+        [HttpPut("{id}")]
+        public async Task<IActionResult> Update(int id, UpdateServiceDto updateServiceDto)
+        {
+            return await _servicesService.Update(id, updateServiceDto) ? Ok() : NotFound();
         }
     }
 }
